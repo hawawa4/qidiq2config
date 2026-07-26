@@ -6,10 +6,10 @@ START:
 PRINT_START BED=[bed_temperature_initial_layer_single] HOTEND=[nozzle_temperature_initial_layer] CHAMBER=[chamber_temperatures] EXTRUDER=[initial_no_support_extruder]
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 M83
-; NOTE: the T[initial_tool] tool-load was intentionally removed. On the box path,
-; PRINT_START already loaded this exact slot via BOX_PRINT_START, so loading again
-; here would be a redundant second EXTRUDER_LOAD. With the box disabled the T macros
-; are a no-op anyway (their load is gated on the enable_box flag, see box1.cfg).
+; Loads the requested slot. This is the actual filament change: BOX_PRINT_START in
+; PRINT_START only does box setup/flush, it does NOT swap slots -- T[initial_tool]
+; -> EXTRUDER_LOAD is what unloads the old filament and loads the new one. Required.
+T[initial_tool]
 M140 S[bed_temperature_initial_layer_single]
 M104 S[nozzle_temperature_initial_layer]
 M141 S[chamber_temperatures]
