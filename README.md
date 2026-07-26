@@ -1,0 +1,1 @@
+Optimizations for my Q2 Printer. Largely taken from https://github.com/ckflyer/Qidi-Q2-Printer-Quick-Start-Guide/tree/main but with a couple of quick adjustments
